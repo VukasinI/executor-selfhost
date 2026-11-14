@@ -11,8 +11,6 @@ services:
     environment:
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:?set BETTER_AUTH_URL}
       DO_NOT_TRACK: "1"
-      # Temporary: lets Semrush finish sign-in through the Mac (Semrush only allows localhost redirects).
-      EXECUTOR_OAUTH_CALLBACK_URL: "http://localhost:8765/callback"
     volumes:
       - executor-data:/app/data
 
