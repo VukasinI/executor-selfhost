@@ -1,0 +1,19 @@
+# Executor (https://executor.sh) self-hosted on the xCloud "Apps" server.
+# xCloud's nginx terminates HTTPS and proxies to 127.0.0.1:4400.
+# BETTER_AUTH_URL comes from the .env xCloud writes at deploy time.
+services:
+  executor:
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.49
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4400:4400"
+    environment:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?set BETTER_AUTH_URL}
+      DO_NOT_TRACK: "1"
+    volumes:
+      - executor-data:/app/data
+
+volumes:
+  executor-data:
+    name: executor-data
