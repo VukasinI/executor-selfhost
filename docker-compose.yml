@@ -3,7 +3,7 @@
 # BETTER_AUTH_URL comes from the .env xCloud writes at deploy time.
 services:
   executor:
-    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.49
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.70
     init: true
     restart: unless-stopped
     ports:
